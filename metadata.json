@@ -1,0 +1,6 @@
+{
+  "name": "GrowthNest Investments",
+  "description": "A modern financial education & membership platform offering tiered educational investment packages, automated tracking, referral rewards, and secure order submission.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

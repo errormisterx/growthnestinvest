@@ -1,0 +1,129 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Custom authenticated user profiles",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string" },
+        "referralCode": { "type": "string" },
+        "referredBy": { "type": "string" },
+        "membershipStatus": { "type": "string" },
+        "registeredAt": { "type": "string" }
+      }
+    },
+    "MembershipPlan": {
+      "title": "MembershipPlan",
+      "description": "Subscription tiers for customized financial mentorship packages",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "iconName": { "type": "string" },
+        "benefits": { "type": "array" }
+      }
+    },
+    "PaymentSubmission": {
+      "title": "PaymentSubmission",
+      "description": "PKR Easypaisa payment submissions awaiting approval",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userPhone": { "type": "string" },
+        "planId": { "type": "string" },
+        "planName": { "type": "string" },
+        "price": { "type": "number" },
+        "transactionId": { "type": "string" },
+        "screenshotUrl": { "type": "string" },
+        "status": { "type": "string" },
+        "submittedAt": { "type": "string" },
+        "processedAt": { "type": "string" },
+        "adminNotes": { "type": "string" }
+      }
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Financial news or updates broadcasted to standard members",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "type": { "type": "string" },
+        "date": { "type": "string" }
+      }
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User specific instant notifications for alerts",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "read": { "type": "boolean" },
+        "timestamp": { "type": "string" }
+      }
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Support helpdesk queries",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string" },
+        "timestamp": { "type": "string" }
+      }
+    },
+    "ReferralConfig": {
+      "title": "ReferralConfig",
+      "description": "Central system settings for bonuses and payouts",
+      "type": "object",
+      "properties": {
+        "rewardPercentage": { "type": "number" },
+        "minPayoutPkr": { "type": "number" }
+      }
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Document containing user profile state mapping"
+    },
+    "plans/{planId}": {
+      "schema": "MembershipPlan",
+      "description": "Document holding customized tier prices and lists"
+    },
+    "payments/{paymentId}": {
+      "schema": "PaymentSubmission",
+      "description": "Submitted manual receipt transactions"
+    },
+    "announcements/{announcementId}": {
+      "schema": "Announcement",
+      "description": "Broadcast news records"
+    },
+    "notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "Dynamic alerts"
+    },
+    "tickets/{ticketId}": {
+      "schema": "SupportTicket",
+      "description": "Helpdesk inquiries"
+    },
+    "metadata/{configId}": {
+      "schema": "ReferralConfig",
+      "description": "Central platform values"
+    }
+  }
+}

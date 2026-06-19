@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global default-deny catch-all safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+    
+    // User Profiles
+    match /users/{userId} {
+      allow read, write: if true;
+    }
+    
+    // Membership Plans Config
+    match /plans/{planId} {
+      allow read: if true;
+      allow write: if true;
+    }
+    
+    // Proof of Payment submissions
+    match /payments/{paymentId} {
+      allow read, write: if true;
+    }
+    
+    // News and announcements broadcast ticker
+    match /announcements/{announcementId} {
+      allow read: if true;
+      allow write: if true;
+    }
+    
+    // User alerts and notifications
+    match /notifications/{notificationId} {
+      allow read, write: if true;
+    }
+    
+    // Help desk tickets
+    match /tickets/{ticketId} {
+      allow read, write: if true;
+    }
+    
+    // Referral system configuration
+    match /metadata/{configId} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}
